@@ -6,7 +6,15 @@ Lyric Canvas follows Spotify or Apple Music on your Mac and displays the current
 
 ![Lyric Canvas showing the built-in silent demo](docs/images/demo.png)
 
-## Build and try it
+## Download and install
+
+[Download Lyric Canvas 1.9 for Mac](https://github.com/Emil-Stampfly-He/LyricCanvas/releases/download/v1.9/LyricCanvas-1.9-universal.dmg) · [SHA-256 checksum](https://github.com/Emil-Stampfly-He/LyricCanvas/releases/download/v1.9/LyricCanvas-1.9-universal.dmg.sha256)
+
+The universal DMG includes Apple silicon and Intel builds for macOS 14 or later. Open it, drag **Lyric Canvas** into Applications, eject the disk image and launch the app from Applications. No Xcode installation is needed.
+
+The app is ad hoc signed and has not been notarized by Apple. If macOS cannot verify the developer, check the download source first. Only if you trust the app, follow [Apple’s guide](https://support.apple.com/en-us/102445) to use **Open Anyway** in System Settings → Privacy & Security.
+
+## Build from source (optional)
 
 Use a Mac with the macOS 26 SDK and Swift compiler from Xcode 26 or matching Command Line Tools. The build script compiles the app and signs it locally. No API key is required for the demo.
 
@@ -16,6 +24,10 @@ cd LyricCanvas
 ./build.command
 open "Lyric Canvas.app"
 ```
+
+Run `./package.command` to generate the universal DMG and checksum in `work/releases/`.
+
+## First steps
 
 1. Press **⌘D** to explore three silent demos with the previous and next buttons.
 2. Play a song in the Spotify desktop app or Music on the same Mac. In Lyric Canvas, press **⌘L** for Spotify or **⌘7** for Music. Allow Automation access when prompted. You can revisit it in System Settings → Privacy & Security → Automation.
@@ -54,3 +66,7 @@ Shortcuts work while Lyric Canvas is active. Closing the window leaves the menu 
 After building, run `./test.command` for core checks and `./test-windows.command` in a graphical session for window tests. Optional model checks are in `./test-ai.command` and `./test-windows.command --test-ai`.
 
 Thanks to [lyrics-bar](https://github.com/gabrielxie55/lyrics-bar) for inspiration and [LRCLIB](https://lrclib.net/) for synced lyrics lookup. Third-party font licenses are included in [Resources/Fonts](Resources/Fonts).
+
+## License
+
+Original project code is available under the [MIT License](LICENSE). Bundled third-party fonts retain their [individual licenses](Resources/Fonts).

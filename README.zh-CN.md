@@ -6,7 +6,15 @@ Lyric Canvas 跟随 Mac 上的 Spotify 或 Apple Music 播放进度，用贴近�
 
 ![Lyric Canvas 内置无声演示](docs/images/demo.png)
 
-## 编译与试用
+## 下载安装
+
+[下载 Lyric Canvas 1.9 通用版 DMG](https://github.com/Emil-Stampfly-He/LyricCanvas/releases/download/v1.9/LyricCanvas-1.9-universal.dmg) · [SHA-256 校验文件](https://github.com/Emil-Stampfly-He/LyricCanvas/releases/download/v1.9/LyricCanvas-1.9-universal.dmg.sha256)
+
+适用于 macOS 14 及以上，包含 Apple 芯片和 Intel 两种架构。打开 DMG，将 **Lyric Canvas** 拖入「应用程序」，推出磁盘映像，再从「应用程序」启动。直接安装无需 Xcode。
+
+应用采用临时签名，未经 Apple 公证。首次启动时若提示无法验证开发者，请先核对下载来源。确认信任后，可按照 [Apple 安全打开应用指南](https://support.apple.com/zh-cn/102445) 在「系统设置 → 隐私与安全性」中选择「仍要打开」。
+
+## 从源码编译（可选）
 
 在 Mac 上安装 Xcode 26 或配套的命令行工具，需要 macOS 26 SDK 和 Swift 编译器。构建脚本会在本地编译并签名。体验演示无需 API 密钥。
 
@@ -16,6 +24,10 @@ cd LyricCanvas
 ./build.command
 open "Lyric Canvas.app"
 ```
+
+运行 `./package.command` 可在 `work/releases/` 生成通用版 DMG 和校验文件。
+
+## 开始使用
 
 1. 按 **⌘D** 进入无声演示，用上一首和下一首切换三组示例。
 2. 在同一台 Mac 的 Spotify 桌面版或「音乐」中播放歌曲。回到 Lyric Canvas，按 **⌘L** 连接 Spotify，或按 **⌘7** 连接 Apple Music。首次连接时允许自动化控制。之后可在「系统设置 → 隐私与安全性 → 自动化」中调整权限。
@@ -54,3 +66,7 @@ open "Lyric Canvas.app"
 构建后运行 `./test.command` 检查核心逻辑，在图形桌面会话中运行 `./test-windows.command` 检查窗口交互。可选的模型测试命令为 `./test-ai.command` 和 `./test-windows.command --test-ai`。
 
 感谢 [lyrics-bar](https://github.com/gabrielxie55/lyrics-bar) 带来的灵感，以及 [LRCLIB](https://lrclib.net/) 提供的同步歌词查询服务。第三方字体的许可文件位于 [Resources/Fonts](Resources/Fonts)。
+
+## 许可证
+
+项目原创代码采用 [MIT 许可证](LICENSE)。随附的第三方字体各自遵循 [Resources/Fonts](Resources/Fonts) 内的许可条款。
