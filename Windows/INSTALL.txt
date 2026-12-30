@@ -1,0 +1,31 @@
+Lyric Canvas 2.0  ·  Windows x64 Preview
+
+请完整解压到较短的本地路径，例如 D:\LyricCanvas，双击 Start.cmd。
+内含 Python、Tk 和依赖库。无需管理员权限。运行时请保留控制台窗口，发生错误时可从中查看原因。
+建议 Windows 10 22H2 或 Windows 11 x64。本包未经 Windows 实机验证，未做代码签名。
+
+选「无声演示」检查窗口，选「自动识别」跟随播放器。按下「锁定穿透」后，回到主窗口取消即可继续拖动。
+Spotify、Apple Music 和网易云音乐桌面端需要向 Windows 媒体会话提供有效的进度与时长。
+播放器不提供时间轴时，应用会等待，不会模拟进度。播放控制取决于播放器支持程度。
+
+在 Chrome 使用 YouTube Music 或网易云音乐网页版
+1. 先将解压目录放到固定位置。点击「连接 Chrome」，在用户账户中注册本机消息主机。
+2. 打开 chrome://extensions，启用开发者模式，点击「加载已解压的扩展程序」，选择 Browser 文件夹。
+3. 刷新音乐页面并播放，选择对应来源或「自动识别」。以后移动目录需重新配置扩展和连接。
+扩展仅在 music.youtube.com 和 music.163.com 读取曲目信息、进度和封面地址。
+封面可能从图片服务器加载。联网找词默认关闭。开启后会将歌名、歌手、专辑、时长发往 LRCLIB。
+本地 LRC、设置保存在 %LOCALAPPDATA%\LyricCanvas，临时播放信息位于 %TEMP%\LyricCanvasBrowser。
+Windows 预览版使用 41 组预设，部分 macOS 专属字体有替代。暂不包含 Apple Intelligence 或外部 AI 助手。
+
+Extract the entire ZIP to a short local path. Run Start.cmd and keep the console open.
+The package includes Python and Tk. No separate Python installation is needed.
+Select 无声演示 for a silent demo or 自动识别 for automatic switching.
+Windows media sessions must expose a usable timeline. Player controls vary.
+For YouTube Music or NetEase web, click 连接 Chrome. Load Browser as an unpacked
+extension in Developer mode at chrome://extensions, then reload the music tab.
+Reconfigure the connection after moving the folder. Optional 联网找词 sends track
+metadata to LRCLIB. Local LRC files take priority. This unsigned preview has not
+been tested on Windows hardware. It uses album presets, without the Mac AI tools.
+
+Original code is under MIT. Font licenses are in Resources\Fonts.
+Runtime and dependency notices are under python\LICENSE.txt and python\Lib\site-packages.

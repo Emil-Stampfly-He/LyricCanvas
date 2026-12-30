@@ -4,6 +4,15 @@ import Foundation
 @main struct Verify {
     static func main() throws {
     TypefaceLibrary.bootstrap(URL(fileURLWithPath:"Resources/Fonts"))
+        precondition(PlaybackSource.choose([.spotify:false,.youtube:true],current:.spotify) == .youtube)
+        precondition(PlaybackSource.choose([.spotify:true,.cloud:true],current:.cloud) == .cloud)
+        precondition(PlaybackSource.choose([.netease:false],current:nil) == .netease)
+        precondition(PlaybackSource.choose([:],current:.spotify) == nil)
+        let web=WebState(site:.youtube,title:"Demo",artist:"The Weeknd",album:"Starboy",cover:"",duration:100,position:10,playing:true)
+        precondition(web.valid && web.reading.track.canMatchArt && web.reading.track.id.hasPrefix("youtube:track:"))
+        precondition(!WebState(site:.music,title:"x",artist:"A",album:"",cover:"",duration:100,position:5,playing:false).valid)
+        precondition(CloudClient.time("02:25")==145 && CloudClient.time("2:68")==nil)
+        print("Source switching, browser metadata, native timing OK")
         for e in CollectionType.entries {
             let track=Track(id:"check",title:"",artist:e.artist,album:e.title,owner:e.artist,duration:1)
             if NSFont(name:e.match.font,size:32)==nil || Match.preset(track)?.font != e.match.font {

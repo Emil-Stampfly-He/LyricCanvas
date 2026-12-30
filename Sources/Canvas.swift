@@ -103,7 +103,7 @@ struct CanvasView: View {
             Button(action:{details.toggle()}) {
                 HStack(spacing:7) {
                     Circle().fill(!m.prefs.live ? Color.secondary : m.track == nil ? .orange : Color(hex:m.service == .music ? 0xff4865 : 0x48d984)).frame(width:8,height:8)
-                    Text(m.prefs.live ? m.service.name : "连接播放器").fontWeight(.medium)
+                    Text(m.prefs.live ? m.displaySource.name : "连接播放器").fontWeight(.medium)
                     Image(systemName:"chevron.down").font(.caption2)
                 }.padding(.horizontal,10).frame(height:30).contentShape(Rectangle())
             }.buttonStyle(.plain).popover(isPresented:$details) { connection }
@@ -131,15 +131,23 @@ struct CanvasView: View {
                         Image(systemName:m.prefs.live && m.service==choice ? "checkmark.circle.fill" : "circle")
                         Text(choice.name)
                         Spacer()
-                        Text(choice == .music ? "⌘7" : "⌘L").foregroundStyle(.secondary)
+                        if choice == .music || choice == .spotify {Text(choice == .music ? "⌘7" : "⌘L").foregroundStyle(.secondary)}
                     }.contentShape(Rectangle())
                 }.buttonStyle(.plain)
             }
             Divider()
+            Button("配置 Chrome 扩展…") {
+                details=false
+                do {
+                    let folder=try BrowserHost.install()
+                    NSWorkspace.shared.open(folder)
+                    m.message="已注册本机连接。请在 Chrome 的 chrome://extensions 开启开发者模式，选择「加载已解压的扩展程序」并选中打开的 Browser 文件夹，再刷新音乐网页。"
+                } catch {m.message=error.localizedDescription}
+            }
             Toggle("自动联网找词",isOn:Binding(get:{m.prefs.online},set:{m.online($0)})).toggleStyle(.switch)
             Text("开启后会把歌名、艺人、专辑和时长发送至 LRCLIB。本地歌词优先。").font(.callout).foregroundStyle(.secondary).fixedSize(horizontal:false,vertical:true)
             Divider()
-            if m.prefs.live { Button("打开 "+m.service.name){details=false;m.openPlayer()} }
+            if m.prefs.live && m.service != .automatic { Button("打开 "+m.service.name){details=false;m.openPlayer()} }
             Button("返回无声演示"){details=false;m.demo(save:true)}
         }.padding(20).frame(width:254)
     }
@@ -221,14 +229,17 @@ struct CanvasView: View {
         VStack(spacing:21) {
             Image(systemName:"waveform").font(.system(size:58)).opacity(0.65)
             Text(m.notice).font(.title2.bold())
-            if m.notice.contains("允许") {
+            if m.notice.contains("辅助功能") {
+                Chip(text:"打开辅助功能设置",icon:"gear"){NSWorkspace.shared.open(URL(string:"x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility")!)}
+                Chip(text:"重试",icon:"arrow.clockwise"){m.connect()}
+            } else if m.notice.contains("允许") {
                 Text("系统设置 → 隐私与安全性 → 自动化 → Lyric Canvas → "+(m.service == .music ? "音乐" : "Spotify"))
                 HStack {
                     Chip(text:"打开自动化设置",icon:"gear"){NSWorkspace.shared.open(URL(string:"x-apple.systempreferences:com.apple.preference.security?Privacy_Automation")!)}
                     Chip(text:"重试",icon:"arrow.clockwise"){m.connect()}
                 }
             } else {
-                Chip(text:"打开 "+m.service.name,icon:"arrow.up.forward.app"){m.openPlayer()}
+                Chip(text:m.service == .automatic ? "重新检测":"打开 "+m.service.name,icon:"arrow.up.forward.app"){m.openPlayer()}
             }
             Button("返回无声演示"){m.demo(save:true)}.buttonStyle(.plain).opacity(0.75)
         }.frame(maxWidth:.infinity,maxHeight:.infinity)

@@ -1,12 +1,42 @@
 # Lyric Canvas
 
-[简体中文](README.zh-CN.md) · macOS 14+ · SwiftUI & AppKit · Chinese interface
+[简体中文](README.zh-CN.md) · macOS 14+ · Windows x64 preview · Chinese interface
 
 Lyric Canvas follows Spotify or Apple Music on your Mac and displays the current line in lettering inspired by the album. Keep the full lyrics open, float a translucent line above your windows, or pin it to the desktop.
 
 ![Lyric Canvas showing the built-in silent demo](docs/images/demo.png)
 
-## Download and install
+## 2.0 preview
+
+[macOS DMG](https://github.com/Emil-Stampfly-He/LyricCanvas/releases/download/v2.0.0-beta.1/LyricCanvas-2.0.0-universal.dmg) · [Windows x64 ZIP](https://github.com/Emil-Stampfly-He/LyricCanvas/releases/download/v2.0.0-beta.1/LyricCanvas-2.0-preview-windows-x64.zip) · [Release notes and checksums](https://github.com/Emil-Stampfly-He/LyricCanvas/releases/tag/v2.0.0-beta.1)
+
+The 1.9 download below is the original Mac release. Use the 2.0 preview or build the current source for the new players and Windows support.
+
+| Source | macOS | Windows x64 |
+| --- | --- | --- |
+| Spotify and Apple Music | Desktop app automation | Windows media sessions |
+| YouTube Music and NetEase Cloud Music web | Chrome extension | Chrome extension |
+| NetEase desktop | Experimental Accessibility reader, try the mini player | Requires a media session with a usable timeline |
+
+Select **自动识别** to switch when another player starts and the current one pauses. If two sources play simultaneously the current source stays selected. Manual selection is also available. For the Mac NetEase client, select **网易云音乐 · 客户端** and grant Accessibility access in System Settings → Privacy & Security. If metadata, timing or seeking is unavailable, try the web player. Client integration varies by release.
+
+### Connect Chrome
+
+1. Install the app in its final location. Select **配置 Chrome 扩展** in the Mac source menu or **连接 Chrome** on Windows. This registers the native messaging host for the current user and opens the Browser folder.
+2. Visit `chrome://extensions`, enable Developer mode and use Load unpacked to select that folder.
+3. Reload the music tab and start playback. Repeat setup after moving the app and reload the extension after updates.
+
+The extension matches only `music.youtube.com` and `music.163.com`. Track metadata, playback state and artwork URLs travel via native messaging. Temporary snapshots use LyricCanvasBrowser under the system temp directory. Artwork can load from the service’s image hosts. Page changes, ads and background throttling may affect timing and controls. No music account credentials are required. Remove the extension to disconnect.
+
+### Windows quick start
+
+Extract the entire portable ZIP and run the top-level `Start.cmd`. Target systems are Windows 10 22H2 or Windows 11 x64. From source, use Python 3.12 x64 with Tk and Python Launcher, then run [Windows/Start.cmd](Windows/Start.cmd). The first source launch installs dependencies online into a per-user environment. See [Windows instructions](Windows/INSTALL.txt).
+
+The Windows preview includes a draggable click-through overlay, scale and opacity controls, local LRC, optional LRCLIB and 41 album presets with font substitutions. The Mac AI tools, external assistant and desktop layer are not included. Live Windows and real music site validation are pending.
+
+Run `python3 Windows/package.py` with Python 3.12+ to download verified runtime dependencies and build the portable ZIP. Tests use `node Tests/browser.cjs`, `python3 Tests/cross_platform.py` and, in a graphical session, `python3 Tests/desktop_preview.py`. On Mac, run `./build.command` first. The Mac window test `./test-windows.command` exports `work/styles.json` to compare with `Windows/styles.json`.
+
+## Download the stable Mac release
 
 [Download Lyric Canvas 1.9 for Mac](https://github.com/Emil-Stampfly-He/LyricCanvas/releases/download/v1.9/LyricCanvas-1.9-universal.dmg) · [SHA-256 checksum](https://github.com/Emil-Stampfly-He/LyricCanvas/releases/download/v1.9/LyricCanvas-1.9-universal.dmg.sha256)
 

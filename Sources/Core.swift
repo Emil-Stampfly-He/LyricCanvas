@@ -2,13 +2,36 @@ import Foundation
 import CryptoKit
 
 enum PlaybackSource:String,Codable,CaseIterable {
-    case spotify, music
-    var name:String { self == .music ? "Apple Music" : "Spotify" }
-    var bundleID:String { self == .music ? "com.apple.Music" : "com.spotify.client" }
+    case automatic, spotify, music, youtube, netease, cloud
+    var web:Bool { self == .youtube || self == .cloud }
+    var name:String {
+        switch self {
+        case .automatic:return "自动识别"
+        case .spotify:return "Spotify"
+        case .music:return "Apple Music"
+        case .youtube:return "YouTube Music"
+        case .netease:return "网易云音乐 · 客户端"
+        case .cloud:return "网易云音乐 · 网页"
+        }
+    }
+    var bundleID:String {
+        switch self {
+        case .spotify:return "com.spotify.client"
+        case .music:return "com.apple.Music"
+        case .netease:return "com.netease.163music"
+        default:return "com.google.Chrome"
+        }
+    }
+    static func choose(_ states:[Self:Bool],current:Self?)->Self? {
+        if let current,states[current]==true {return current}
+        if let active=allCases.first(where:{states[$0]==true}) {return active}
+        if let current,states[current] != nil {return current}
+        return allCases.first{states[$0] != nil}
+    }
 }
 
 struct Track: Equatable {
-    var canMatchArt:Bool { id.hasPrefix("spotify:track:") || id.hasPrefix("music:track:") }
+    var canMatchArt:Bool { id.hasPrefix("spotify:track:") || id.hasPrefix("music:track:") || id.hasPrefix("youtube:track:") || id.hasPrefix("cloud:track:") }
     var id: String
     var title: String
     var artist: String

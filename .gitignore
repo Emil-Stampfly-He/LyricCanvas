@@ -16,3 +16,6 @@ __pycache__/
 *.xcuserstate
 DerivedData/
 .build/
+
+Windows/build/
+Windows/*.egg-info/

@@ -29,7 +29,51 @@ final class Player: ObservableObject {
     private let spotify=MediaBridge(.spotify)
     private let music=MediaBridge(.music)
     var service:PlaybackSource {prefs.playbackSource ?? .spotify}
-    private var bridge:MediaBridge {service == .music ? music : spotify}
+    private let cloudClient=CloudClient()
+    @Published private(set) var active:PlaybackSource?
+    private var webFile:URL?
+    var displaySource:PlaybackSource {active ?? service}
+    private var pending=Set<PlaybackSource>()
+    private var recent=[PlaybackSource:(Result<Reading,PlayerFailure>,Double)]()
+    private func collect(_ done:@escaping(Result<Reading,PlayerFailure>)->Void) {
+        let selected=service
+        if selected == .spotify || selected == .music {
+            (selected == .music ? music:spotify).read(done)
+            return
+        }
+        if selected == .netease {cloudClient.read(done);return}
+        let web=BrowserHost.snapshots(prefer:webFile)
+        if selected.web {
+            webFile=web[selected]?.1
+            if let item=web[selected] {done(.success(item.0))}
+            else {done(.failure(.script("请在 Chrome 播放歌曲，并检查 Lyric Canvas 扩展")))}
+            return
+        }
+        // Poll independent sources without waiting for another app's permission dialog.
+        for src in [PlaybackSource.spotify,.music,.netease] where !pending.contains(src) {
+            pending.insert(src)
+            let received:(Result<Reading,PlayerFailure>)->Void = { [weak self] result in
+                guard let self else {return}
+                self.pending.remove(src)
+                self.recent[src]=(result,self.now)
+            }
+            if src == .netease {cloudClient.read(received)}
+            else {(src == .music ? music:spotify).read(received)}
+        }
+        var choices=web.mapValues{$0.0}
+        for (key,(result,stamp)) in recent where now-stamp<2.5 {
+            if case .success(let r)=result {
+                choices[key]=Reading(track:r.track,playing:r.playing,position:min(r.track.duration,r.position+(r.playing ? now-stamp:0)))
+            }
+        }
+        guard let chosen=PlaybackSource.choose(choices.mapValues{$0.playing},current:active),let item=choices[chosen] else {
+            active=nil;webFile=nil
+            done(.failure(.script("等待播放 · 可在右上角选择来源并检查权限")))
+            return
+        }
+        active=chosen;webFile=web[chosen]?.1
+        done(.success(item))
+    }
     private let finder = FinderService()
     private var preview = 0
     private var anchor = 0.0, reference = 0.0, nextPoll = 0.0
@@ -204,7 +248,9 @@ final class Player: ObservableObject {
                 bytes=await music.artwork(for:t)
             } else {
                 guard let url=URL(string:t.cover),url.scheme=="https",let host=url.host,
-                      host.hasSuffix(".scdn.co") || host.hasSuffix(".spotifycdn.com") || host.hasSuffix(".spotifycdn.net") else {return}
+                      host.hasSuffix(".scdn.co") || host.hasSuffix(".spotifycdn.com") || host.hasSuffix(".spotifycdn.net") ||
+                      (t.id.hasPrefix("youtube:") && (host.hasSuffix(".googleusercontent.com") || host.hasSuffix(".ytimg.com") || host.hasSuffix(".ggpht.com"))) ||
+                      (t.id.hasPrefix("cloud:") && host.hasSuffix(".music.126.net")) else {return}
                 bytes=try? await session.data(from:url).0
             }
             guard !Task.isCancelled,track?.id==t.id,let data=bytes,data.count<12_000_000,
@@ -341,6 +387,7 @@ final class Player: ObservableObject {
     func demo(_ i:Int = 0, save:Bool = false) {
         revision += 1
         clear()
+        active=nil;webFile=nil
         prefs.live = false
         if save { persist() }
         preview = (i+3)%3
@@ -353,6 +400,7 @@ final class Player: ObservableObject {
     }
     func connect(_ selected:PlaybackSource?=nil) {
         if let selected {prefs.playbackSource=selected}
+        active=nil;webFile=nil;recent.removeAll()
         revision += 1
         clear()
         prefs.live = true; persist()
@@ -365,7 +413,7 @@ final class Player: ObservableObject {
         let generation = revision
         nextPoll = now+1.0
         readingRevision = generation
-        bridge.read { [weak self] result in
+        collect { [weak self] result in
             guard let self else { return }
             if self.readingRevision == generation { self.readingRevision=nil }
             guard self.prefs.live, generation == self.revision else { return }
@@ -384,11 +432,16 @@ final class Player: ObservableObject {
                 if !r.playing { self.nextPoll = self.now + 1.3 }
             case .failure(let failure):
                 if self.track != nil { self.clear() }
-                self.nextPoll = self.now+2
+                self.nextPoll = self.now + (self.service == .automatic || self.service.web ? 0.75:2)
                 switch failure {
                 case .closed: self.notice = "打开 \(self.service.name) 开始播放"
                 case .idle: self.notice = "请在 \(self.service.name) 播放一首歌"
                 case .permission:
+                    if self.service == .netease {
+                        self.notice="需要辅助功能权限才能读取网易云播放栏"
+                        self.nextPoll = .infinity
+                        return
+                    }
                     self.notice = "请允许 Lyric Canvas 访问 \(self.service.name)"
                     self.nextPoll = .infinity
                 case .script(let info): self.notice = info
@@ -407,10 +460,19 @@ final class Player: ObservableObject {
     private func command(_ str:String) {
         revision += 1
         let token=revision
-        bridge.send(str) { [weak self] ok in
+        let done:(Bool)->Void = { [weak self] ok in
             guard let self,token==self.revision else {return}
             self.nextPoll=0
-            if !ok {self.message="\(self.service.name) 未能执行播放操作，请检查自动化权限或当前曲目。"}
+            if !ok {self.message="\(self.displaySource.name) 未能执行播放操作，请检查自动化权限或当前曲目。"}
+        }
+        switch displaySource {
+        case .youtube,.cloud:
+            guard let url=webFile,let t=track else {done(false);return}
+            done(BrowserHost.send(str,to:url,track:t))
+        case .netease:cloudClient.send(str,done:done)
+        case .spotify:spotify.send(str,done:done)
+        case .music:music.send(str,done:done)
+        case .automatic:done(false)
         }
     }
     func seek(_ seconds:Double) {
@@ -419,7 +481,13 @@ final class Player: ObservableObject {
         if prefs.live { command("set player position to \(target)") }
     }
     func openPlayer() {
+        if service == .automatic {connect();return}
         if let url = NSWorkspace.shared.urlForApplication(withBundleIdentifier:service.bundleID) {
+            if service.web {
+                let page=URL(string:service == .youtube ? "https://music.youtube.com/":"https://music.163.com/")!
+                NSWorkspace.shared.open([page],withApplicationAt:url,configuration:NSWorkspace.OpenConfiguration())
+                return
+            }
             NSWorkspace.shared.open(url)
         }
     }

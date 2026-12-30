@@ -160,6 +160,7 @@ final class App:NSObject, NSApplicationDelegate {
             syncedItems.append(move)
             menu.addItem(withTitle:"歌词条移到顶部",action:#selector(resetBar),keyEquivalent:"").target=self
             menu.addItem(.separator())
+            menu.addItem(withTitle:"自动识别播放器",action:#selector(autoSource),keyEquivalent:"").target=self
             menu.addItem(withTitle:"连接 Apple Music",action:#selector(useMusic),keyEquivalent:"7").target=self
             menu.addItem(withTitle:"连接 Spotify",action:#selector(live),keyEquivalent:"l").target = self
             menu.addItem(withTitle:"专辑字样",action:#selector(typeGallery),keyEquivalent:"5").target=self
@@ -195,6 +196,7 @@ final class App:NSObject, NSApplicationDelegate {
         NSApp.activate(ignoringOtherApps:true)
     }
     @objc func folder() { NSWorkspace.shared.open(player.folder.root) }
+    @objc func autoSource() {player.connect(.automatic);show()}
     @objc func live() { player.connect(.spotify); show() }
     @objc func useMusic() {player.connect(.music); show()}
     @objc func preview() { player.demo(save:true); if !player.floating { toggleFloat() }; show() }
@@ -253,6 +255,10 @@ final class App:NSObject, NSApplicationDelegate {
     }
 }
 
+if CommandLine.arguments.dropFirst().first == BrowserHost.origin {
+    BrowserHost.run()
+    exit(0)
+}
 MainActor.assumeIsolated {
 let application = NSApplication.shared
 TypefaceLibrary.bootstrap()

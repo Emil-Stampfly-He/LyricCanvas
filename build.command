@@ -14,6 +14,7 @@ if [[ ! -f work/Canvas.icns || Tests/Artwork.swift -nt work/Canvas.icns ]]; then
   iconutil -c icns work/Canvas.iconset -o work/Canvas.icns
 fi
 cp work/Canvas.icns work/Scene*.png "$out/Resources/"
+ditto Browser "$out/Resources/Browser"
 ditto Resources/Fonts "$out/Resources/Fonts"
 cp Resources/Info.plist "$out/"
 swiftc $flags Sources/*.swift -o "$out/MacOS/LyricCanvas"

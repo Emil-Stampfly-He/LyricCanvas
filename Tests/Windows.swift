@@ -117,6 +117,13 @@ MainActor.assumeIsolated {
     app.typeGallery()
     capture(app.gallery!,"Specimens")
     let rows=TypeGallery.rows
+    let exported=rows.map { t -> [String:String] in
+        let m=Concepts.find(t)!
+        let face=RibbonStyle.resolve(t,Appearance()).face(m.font)
+        let family=NSFont(name:face,size:22)?.familyName ?? face
+        return ["artist":t.artist,"album":t.album,"family":family,"font":face,"color":String(format:"#%06x",m.treatment.color),"case":m.treatment.casing.rawValue]
+    }
+    try! JSONSerialization.data(withJSONObject:exported,options:[.prettyPrinted,.sortedKeys]).write(to:URL(fileURLWithPath:"work/styles.json"))
     for start in stride(from:0,to:rows.count,by:8) {
         let page=Array(rows.dropFirst(start).prefix(8))
         for t in page {

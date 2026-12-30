@@ -1,12 +1,42 @@
 # Lyric Canvas
 
-[English](README.md) · macOS 14 及以上 · SwiftUI 与 AppKit · 中文界面
+[English](README.md) · macOS 14 及以上 · Windows x64 预览版 · 中文界面
 
 Lyric Canvas 跟随 Mac 上的 Spotify 或 Apple Music 播放进度，用贴近专辑视觉风格的字样显示歌词。可以在主窗口看整首歌词，也可以让半透明的单行歌词浮在其他窗口上方，或贴在桌面上。
 
 ![Lyric Canvas 内置无声演示](docs/images/demo.png)
 
-## 下载安装
+## 2.0 预览版
+
+[macOS DMG](https://github.com/Emil-Stampfly-He/LyricCanvas/releases/download/v2.0.0-beta.1/LyricCanvas-2.0.0-universal.dmg) · [Windows x64 ZIP](https://github.com/Emil-Stampfly-He/LyricCanvas/releases/download/v2.0.0-beta.1/LyricCanvas-2.0-preview-windows-x64.zip) · [发布说明与校验文件](https://github.com/Emil-Stampfly-He/LyricCanvas/releases/tag/v2.0.0-beta.1)
+
+下方 1.9 的下载链接指向原版 Mac 应用。新来源和 Windows 支持需要 2.0 预览版或从当前源码构建。
+
+| 播放来源 | macOS | Windows x64 |
+| --- | --- | --- |
+| Spotify、Apple Music | 桌面应用的自动化接口 | Windows 系统媒体会话 |
+| YouTube Music、网易云音乐网页版 | Chrome 扩展 | Chrome 扩展 |
+| 网易云音乐客户端 | 实验性辅助功能读取，建议打开迷你播放器 | 需客户端提供系统媒体会话及有效时间轴 |
+
+在播放来源中选择「自动识别」。当前来源暂停后，应用会切换到正在播放的来源。多个来源同时播放时保留当前来源，也可以手动指定。手动选「网易云音乐 · 客户端」时，Mac 可在「系统设置 → 隐私与安全性 → 辅助功能」授权。如果读不到曲目和进度，或客户端没有提供专辑名或跳转能力，请改用网页版。请勿把客户端支持视为已在所有版本验证。
+
+### 连接 Chrome
+
+1. 将应用放在固定位置并启动。在 Mac 的播放来源菜单选择「配置 Chrome 扩展」，Windows 点击「连接 Chrome」。这会为当前用户注册本机消息主机并打开 Browser 目录。
+2. 在 Chrome 中打开 `chrome://extensions`，开启开发者模式，选择「加载已解压的扩展程序」并指定刚才的 Browser 目录。
+3. 刷新音乐标签页并播放。移动应用后请重新配置，升级后请在 Chrome 中重新加载扩展。
+
+扩展仅匹配 `music.youtube.com` 与 `music.163.com`。曲目、进度与图片地址通过本机消息传输，临时快照保存在系统临时目录的 LyricCanvasBrowser 中。封面可从对应图片服务器下载。网页结构、广告及后台标签页节流都可能影响同步和控制。无需输入音乐平台密码。移除扩展即可停止网页连接。
+
+### Windows 快速启动
+
+解压整个便携包，运行根目录的 `Start.cmd`。建议 Windows 10 22H2 或 Windows 11 x64。源码用户请安装含 Tk 和 Python Launcher 的 64 位 Python 3.12，运行 [Windows/Start.cmd](Windows/Start.cmd)，首次运行会联网为当前用户安装依赖。详见 [Windows 说明](Windows/INSTALL.txt)。
+
+Windows 版提供悬浮歌词、锁定穿透、整体缩放、不透明度、本地 LRC、可选 LRCLIB 和 41 组专辑预设。部分字体使用替代字形。尚未移植 Mac 的 AI 配字、外部助手和桌面底层模式。Windows 实机与真实音乐网站仍需验证。
+
+使用 Python 3.12 及以上运行 `python3 Windows/package.py` 可构建便携包。构建会下载并校验 Python 运行时和依赖。跨平台测试为 `node Tests/browser.cjs`、`python3 Tests/cross_platform.py` 及图形会话中的 `python3 Tests/desktop_preview.py`。在 Mac 上先运行 `./build.command`。运行 `./test-windows.command` 会测试 Mac 窗口并导出 `work/styles.json`，可与 `Windows/styles.json` 对比。
+
+## 下载 Mac 稳定版
 
 [下载 Lyric Canvas 1.9 通用版 DMG](https://github.com/Emil-Stampfly-He/LyricCanvas/releases/download/v1.9/LyricCanvas-1.9-universal.dmg) · [SHA-256 校验文件](https://github.com/Emil-Stampfly-He/LyricCanvas/releases/download/v1.9/LyricCanvas-1.9-universal.dmg.sha256)
 

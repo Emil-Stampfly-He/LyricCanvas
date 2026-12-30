@@ -1,0 +1,330 @@
+[
+  {
+    "album" : "Starboy",
+    "artist" : "The Weeknd",
+    "case" : "大写",
+    "color" : "#f5c619",
+    "family" : "Canvas Solar",
+    "font" : "CanvasSolar-Black"
+  },
+  {
+    "album" : "petal",
+    "artist" : "Ariana Grande",
+    "case" : "小写",
+    "color" : "#fff9ef",
+    "family" : "MonteCarlo",
+    "font" : "MonteCarlo-Regular"
+  },
+  {
+    "album" : "After Hours",
+    "artist" : "The Weeknd",
+    "case" : "大写",
+    "color" : "#ff422f",
+    "family" : "Canvas Vesper",
+    "font" : "CanvasVesper-Regular"
+  },
+  {
+    "album" : "Hurry Up Tomorrow",
+    "artist" : "The Weeknd",
+    "case" : "大写",
+    "color" : "#ff241d",
+    "family" : "Anton",
+    "font" : "Anton-Regular"
+  },
+  {
+    "album" : "Dawn FM",
+    "artist" : "The Weeknd",
+    "case" : "小写",
+    "color" : "#bbe6fc",
+    "family" : "Bodoni 72",
+    "font" : "BodoniSvtyTwoITCTT-Bold"
+  },
+  {
+    "album" : "brat",
+    "artist" : "Charli XCX",
+    "case" : "小写",
+    "color" : "#121212",
+    "family" : "Arial Narrow",
+    "font" : "ArialNarrow-Bold"
+  },
+  {
+    "album" : "Short n’ Sweet",
+    "artist" : "Sabrina Carpenter",
+    "case" : "原样",
+    "color" : "#ffe4eb",
+    "family" : "Snell Roundhand",
+    "font" : "SnellRoundhand-Bold"
+  },
+  {
+    "album" : "HIT ME HARD AND SOFT",
+    "artist" : "Billie Eilish",
+    "case" : "大写",
+    "color" : "#94cffa",
+    "family" : "Helvetica Neue",
+    "font" : "HelveticaNeue-CondensedBlack"
+  },
+  {
+    "album" : "positions",
+    "artist" : "Ariana Grande",
+    "case" : "小写",
+    "color" : "#cff5dd",
+    "family" : "Helvetica Neue",
+    "font" : "HelveticaNeue-BoldItalic"
+  },
+  {
+    "album" : "the eternal sunshine tour live",
+    "artist" : "Ariana Grande",
+    "case" : "小写",
+    "color" : "#ffe6c9",
+    "family" : "Palatino",
+    "font" : "Palatino-Italic"
+  },
+  {
+    "album" : "Ephorize",
+    "artist" : "cupcakKe",
+    "case" : "大写",
+    "color" : "#7de6ff",
+    "family" : "Arial Black",
+    "font" : "Arial-Black"
+  },
+  {
+    "album" : "Dangerous Woman",
+    "artist" : "Ariana Grande",
+    "case" : "大写",
+    "color" : "#f1edef",
+    "family" : "Bodoni 72",
+    "font" : "BodoniSvtyTwoITCTT-Book"
+  },
+  {
+    "album" : "Harry’s House",
+    "artist" : "Harry Styles",
+    "case" : "原样",
+    "color" : "#ffdea8",
+    "family" : "Baskerville",
+    "font" : "Baskerville-SemiBoldItalic"
+  },
+  {
+    "album" : "Man’s Best Friend",
+    "artist" : "Sabrina Carpenter",
+    "case" : "原样",
+    "color" : "#ffe4d8",
+    "family" : "Didot",
+    "font" : "Didot-Italic"
+  },
+  {
+    "album" : "thank u, next",
+    "artist" : "Ariana Grande",
+    "case" : "小写",
+    "color" : "#ffcee2",
+    "family" : "Permanent Marker",
+    "font" : "PermanentMarker-Regular"
+  },
+  {
+    "album" : "My Everything",
+    "artist" : "Ariana Grande",
+    "case" : "大写",
+    "color" : "#f4f0ec",
+    "family" : "Didot",
+    "font" : "Didot"
+  },
+  {
+    "album" : "Yours Truly",
+    "artist" : "Ariana Grande",
+    "case" : "原样",
+    "color" : "#f9aeba",
+    "family" : "Snell Roundhand",
+    "font" : "SnellRoundhand"
+  },
+  {
+    "album" : "Melodrama",
+    "artist" : "Lorde",
+    "case" : "大写",
+    "color" : "#ffd4b0",
+    "family" : "Futura",
+    "font" : "Futura-Medium"
+  },
+  {
+    "album" : "Christmas & Chill",
+    "artist" : "Ariana Grande",
+    "case" : "小写",
+    "color" : "#ffefd3",
+    "family" : "American Typewriter",
+    "font" : "AmericanTypewriter"
+  },
+  {
+    "album" : "Santa Tell Me",
+    "artist" : "Ariana Grande",
+    "case" : "原样",
+    "color" : "#ffdfdf",
+    "family" : "Snell Roundhand",
+    "font" : "SnellRoundhand-Black"
+  },
+  {
+    "album" : "Mariah Carey’s Magical Christmas Special",
+    "artist" : "Mariah Carey",
+    "case" : "原样",
+    "color" : "#ffde87",
+    "family" : "Didot",
+    "font" : "Didot-Bold"
+  },
+  {
+    "album" : "When Christmas Comes Around...",
+    "artist" : "Kelly Clarkson",
+    "case" : "原样",
+    "color" : "#ffebe2",
+    "family" : "Baskerville",
+    "font" : "Baskerville-Italic"
+  },
+  {
+    "album" : "Beauty Behind The Madness",
+    "artist" : "The Weeknd",
+    "case" : "大写",
+    "color" : "#eae8df",
+    "family" : "Special Elite",
+    "font" : "SpecialElite-Regular"
+  },
+  {
+    "album" : "Dreamland",
+    "artist" : "Glass Animals",
+    "case" : "大写",
+    "color" : "#ff53cb",
+    "family" : "Titan One",
+    "font" : "TitanOne"
+  },
+  {
+    "album" : "Virgin",
+    "artist" : "Lorde",
+    "case" : "原样",
+    "color" : "#d7f7ff",
+    "family" : "Times New Roman",
+    "font" : "TimesNewRomanPSMT"
+  },
+  {
+    "album" : "Kiss Land",
+    "artist" : "The Weeknd",
+    "case" : "大写",
+    "color" : "#6cffb7",
+    "family" : "Helvetica Neue",
+    "font" : "HelveticaNeue-Medium"
+  },
+  {
+    "album" : "sweetener",
+    "artist" : "Ariana Grande",
+    "case" : "小写",
+    "color" : "#72412c",
+    "family" : "Baskerville",
+    "font" : "Baskerville"
+  },
+  {
+    "album" : "Midnight Sun",
+    "artist" : "Zara Larsson",
+    "case" : "原样",
+    "color" : "#ffe324",
+    "family" : "Arial Black",
+    "font" : "Arial-Black"
+  },
+  {
+    "album" : "eternal sunshine deluxe: brighter days ahead",
+    "artist" : "Ariana Grande",
+    "case" : "小写",
+    "color" : "#ffebca",
+    "family" : "Baskerville",
+    "font" : "Baskerville-Italic"
+  },
+  {
+    "album" : "eternal sunshine",
+    "artist" : "Ariana Grande",
+    "case" : "小写",
+    "color" : "#d32d20",
+    "family" : "Baskerville",
+    "font" : "Baskerville-SemiBoldItalic"
+  },
+  {
+    "album" : "k bye for now (swt live)",
+    "artist" : "Ariana Grande",
+    "case" : "小写",
+    "color" : "#f1eddf",
+    "family" : "Special Elite",
+    "font" : "SpecialElite-Regular"
+  },
+  {
+    "album" : "DNA",
+    "artist" : "Backstreet Boys",
+    "case" : "大写",
+    "color" : "#f9f9fb",
+    "family" : "Avenir Next",
+    "font" : "AvenirNext-UltraLight"
+  },
+  {
+    "album" : "Dauntless Manifesto",
+    "artist" : "cupcakKe",
+    "case" : "大写",
+    "color" : "#ffd374",
+    "family" : "Forum",
+    "font" : "Forum"
+  },
+  {
+    "album" : "MAYHEM",
+    "artist" : "Lady Gaga",
+    "case" : "大写",
+    "color" : "#f8f6f2",
+    "family" : "UnifrakturCook",
+    "font" : "UnifrakturCook-Bold"
+  },
+  {
+    "album" : "LUX",
+    "artist" : "ROSALÍA",
+    "case" : "大写",
+    "color" : "#202539",
+    "family" : "Times New Roman",
+    "font" : "TimesNewRomanPS-BoldMT"
+  },
+  {
+    "album" : "My Only Vice [From GTAVI: Original Score]",
+    "artist" : "Justice",
+    "case" : "大写",
+    "color" : "#ff8ccc",
+    "family" : "Avenir Next",
+    "font" : "AvenirNext-HeavyItalic"
+  },
+  {
+    "album" : "Beyond core EVANGELIX 01",
+    "artist" : "Various Artists",
+    "case" : "大写",
+    "color" : "#bbf4ff",
+    "family" : "Orbitron",
+    "font" : "Orbitron-Regular"
+  },
+  {
+    "album" : "folklore",
+    "artist" : "Taylor Swift",
+    "case" : "小写",
+    "color" : "#ece9df",
+    "family" : "IM FELL DW Pica",
+    "font" : "IM_FELL_DW_Pica_Italic"
+  },
+  {
+    "album" : "Midnights",
+    "artist" : "Taylor Swift",
+    "case" : "原样",
+    "color" : "#293b60",
+    "family" : "Helvetica Neue",
+    "font" : "HelveticaNeue-Bold"
+  },
+  {
+    "album" : "evermore",
+    "artist" : "Taylor Swift",
+    "case" : "小写",
+    "color" : "#ece9df",
+    "family" : "IM FELL DW Pica",
+    "font" : "IM_FELL_DW_Pica_Italic"
+  },
+  {
+    "album" : "PRIMA",
+    "artist" : "ADÉLA",
+    "case" : "大写",
+    "color" : "#090508",
+    "family" : "Canvas Flint",
+    "font" : "CanvasFlint-Regular"
+  }
+]
