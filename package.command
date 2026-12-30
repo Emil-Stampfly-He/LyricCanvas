@@ -6,7 +6,7 @@ stage=$(mktemp -d "$PWD/work/package.XXXXXX")
 trap 'rm -rf "$stage"' EXIT
 export TMPDIR="$stage/tmp"
 mkdir -p "$TMPDIR" "$stage/root" "$stage/src"
-cp -R Sources Resources Browser Tests build.command "$stage/src/"
+cp -R Sources Resources Browser Windows Tests build.command "$stage/src/"
 (cd "$stage/src" && ./build.command --stage)
 app="$stage/root/Lyric Canvas.app"
 ditto "$stage/src/work/Lyric Canvas.app" "$app"

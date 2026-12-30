@@ -7,7 +7,7 @@
 | 你的电脑 | 下载安装包 | 怎么安装 |
 | --- | --- | --- |
 | Mac，使用 Spotify 或 Apple Music | [下载 1.9 稳定版](https://github.com/Emil-Stampfly-He/LyricCanvas/releases/download/v1.9/LyricCanvas-1.9-universal.dmg) | 打开 DMG，把 Lyric Canvas 拖进「应用程序」，再从那里启动 |
-| Mac，还想用 YouTube Music、网易云音乐或自动切换 | [下载 2.0 预览版](https://github.com/Emil-Stampfly-He/LyricCanvas/releases/download/v2.0.0-beta.1/LyricCanvas-2.0.0-universal.dmg) | 安装方式同上 |
+| Mac，想用手机歌词屏、网页播放器或自动切换 | [下载 2.0 Beta 2](https://github.com/Emil-Stampfly-He/LyricCanvas/releases/download/v2.0.0-beta.2/LyricCanvas-2.0.0-beta.2-universal.dmg) | 安装方式同上 |
 | Windows 10 / 11 x64 | [下载 2.0 便携预览版](https://github.com/Emil-Stampfly-He/LyricCanvas/releases/download/v2.0.0-beta.1/LyricCanvas-2.0-preview-windows-x64.zip) | 完整解压 ZIP，双击最外层的 `Start.cmd`，使用时保留控制台窗口 |
 
 Mac 版支持 macOS 14 及以上的 Apple 芯片和 Intel 机型，尚未经过 Apple 公证。若提示无法验证开发者，请先确认下载来源可信，再按 [Apple 官方指南](https://support.apple.com/zh-cn/102445) 操作。Windows 版尚未签名，也未在 Windows 真机上验证。
@@ -20,6 +20,16 @@ Mac 版支持 macOS 14 及以上的 Apple 芯片和 Intel 机型，尚未经过 
 4. **打开悬浮歌词。** Mac 按 **⌘2**，Windows 勾选窗口底部的「悬浮歌词」。想让它少挡住屏幕，试试整体大小 **55%**、不透明度 **40%**。
 
 ![Lyric Canvas 主窗口与同步歌词](docs/images/demo.png)
+
+### 用 iPhone 当歌词屏
+
+1. 安装上方的 **Mac 2.0 Beta 2**，让 Mac 和 iPhone 连接同一个可信的 Wi-Fi。
+2. 点击 Mac 菜单栏的波形图标 →「手机歌词屏」，用 iPhone 相机扫码，在 Safari 打开。保持二维码窗口开启。
+3. 选择「跟随 Mac」查看歌词、控制播放，或切到「本机音频」，先选手机里的音频文件，再选 LRC。用 A− / A＋ 调整字号，横放手机可切换布局。
+
+连接使用未加密的局域网 HTTP。持有链接的人能查看播放信息、封面和歌词，也能控制播放。用完请关闭 Mac 上的二维码窗口。
+
+扫码使用无需安装手机 App。独立 iOS App 目前只有源码，尚未完成真机验证。[查看 iPhone 使用说明](iPhone/使用说明.md)
 
 ### 连接 YouTube Music 或网易云音乐网页版
 

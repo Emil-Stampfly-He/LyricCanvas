@@ -110,6 +110,7 @@ enum Lyrics {
     }
 }
 
+#if !os(iOS) && !PHONE_CORE
 struct Appearance: Codable, Equatable {
     var font = ""
     var ribbon: String?
@@ -175,6 +176,8 @@ struct Library {
         return lines
     }
 }
+
+#endif
 
 enum SourceError: LocalizedError {
     case invalid, missing, instrumental, busy, offline

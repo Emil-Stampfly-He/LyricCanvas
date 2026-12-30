@@ -1,0 +1,350 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 46;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		05D241F4C679233F3EE85182 /* Core.swift in Sources */ = {isa = PBXBuildFile; fileRef = B142007186B92E18E1A41167 /* Core.swift */; };
+		3EBDD4DEAD2E5E0B67171BEC /* Phone in Resources */ = {isa = PBXBuildFile; fileRef = 4324F107CCD06E69AAB5D1B1 /* Phone */; };
+		4627885E889AD5DA7CAA3557 /* PhonePage.swift in Sources */ = {isa = PBXBuildFile; fileRef = AFF6CD12F6325F23B52B5694 /* PhonePage.swift */; };
+		88AFAA797FC0D82C424A4916 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F246CAF856C542CD580266BB /* Assets.xcassets */; };
+		8FADE2084AE482F8A4B9F50D /* LICENSE in Resources */ = {isa = PBXBuildFile; fileRef = 91F4953B6AC213B1F4F3566B /* LICENSE */; };
+		AC3D276B2BF12C0E3B1AE5EA /* styles.json in Resources */ = {isa = PBXBuildFile; fileRef = FE2D05E39EB78778CE32C65F /* styles.json */; };
+		C4E16940BF988624EB0F935D /* Fonts in Resources */ = {isa = PBXBuildFile; fileRef = 31BC804C78FB98E86FE801A0 /* Fonts */; };
+		E255C6F01822064952C7B4DB /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 8919D11D55C811D340F0605E /* Foundation.framework */; };
+		EF8D89A31D85951ECF853C4E /* LyricCanvas.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C85A80D734637880EA9DABF /* LyricCanvas.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		31BC804C78FB98E86FE801A0 /* Fonts */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder; name = Fonts; path = ../Resources/Fonts; sourceTree = "<group>"; };
+		3C85A80D734637880EA9DABF /* LyricCanvas.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LyricCanvas.swift; sourceTree = "<group>"; };
+		4324F107CCD06E69AAB5D1B1 /* Phone */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder; name = Phone; path = ../Resources/Phone; sourceTree = "<group>"; };
+		8919D11D55C811D340F0605E /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = System/Library/Frameworks/Foundation.framework; sourceTree = SDKROOT; };
+		91F4953B6AC213B1F4F3566B /* LICENSE */ = {isa = PBXFileReference; includeInIndex = 1; name = LICENSE; path = ../LICENSE; sourceTree = "<group>"; };
+		AFF6CD12F6325F23B52B5694 /* PhonePage.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = PhonePage.swift; path = ../Sources/PhonePage.swift; sourceTree = "<group>"; };
+		B142007186B92E18E1A41167 /* Core.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Core.swift; path = ../Sources/Core.swift; sourceTree = "<group>"; };
+		F246CAF856C542CD580266BB /* Assets.xcassets */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		FB10D0B6BE3B2BC38840A1E0 /* LyricCanvas.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = LyricCanvas.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		FE2D05E39EB78778CE32C65F /* styles.json */ = {isa = PBXFileReference; includeInIndex = 1; name = styles.json; path = ../Windows/styles.json; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		B051245F16A30263F5EA2783 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E255C6F01822064952C7B4DB /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		52BFD84465C16D3C025E2D26 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				FB10D0B6BE3B2BC38840A1E0 /* LyricCanvas.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		B683F6F535F41DCE1EB21A2E /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				D92CCAAECE7F07AE66E1B0D2 /* iOS */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		C32EC02459FC66F555BD21A1 = {
+			isa = PBXGroup;
+			children = (
+				52BFD84465C16D3C025E2D26 /* Products */,
+				B683F6F535F41DCE1EB21A2E /* Frameworks */,
+				3C85A80D734637880EA9DABF /* LyricCanvas.swift */,
+				B142007186B92E18E1A41167 /* Core.swift */,
+				AFF6CD12F6325F23B52B5694 /* PhonePage.swift */,
+				31BC804C78FB98E86FE801A0 /* Fonts */,
+				4324F107CCD06E69AAB5D1B1 /* Phone */,
+				FE2D05E39EB78778CE32C65F /* styles.json */,
+				91F4953B6AC213B1F4F3566B /* LICENSE */,
+				F246CAF856C542CD580266BB /* Assets.xcassets */,
+			);
+			sourceTree = "<group>";
+		};
+		D92CCAAECE7F07AE66E1B0D2 /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				8919D11D55C811D340F0605E /* Foundation.framework */,
+			);
+			name = iOS;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		7175121EF1D3142B9CBD02E3 /* LyricCanvas */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 40EDB01E600469C1431C7D53 /* Build configuration list for PBXNativeTarget "LyricCanvas" */;
+			buildPhases = (
+				0BC98BE5383AAC95B1963F53 /* Sources */,
+				B051245F16A30263F5EA2783 /* Frameworks */,
+				BA797E3B327B53B932442B63 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = LyricCanvas;
+			productName = LyricCanvas;
+			productReference = FB10D0B6BE3B2BC38840A1E0 /* LyricCanvas.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		B4FF65565C28DC93D83901E4 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+			};
+			buildConfigurationList = 632C35BF7C8E9E12C49E5C68 /* Build configuration list for PBXProject "LyricCanvas" */;
+			compatibilityVersion = "Xcode 3.2";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = C32EC02459FC66F555BD21A1;
+			minimizedProjectReferenceProxies = 0;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 52BFD84465C16D3C025E2D26 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				7175121EF1D3142B9CBD02E3 /* LyricCanvas */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		BA797E3B327B53B932442B63 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C4E16940BF988624EB0F935D /* Fonts in Resources */,
+				3EBDD4DEAD2E5E0B67171BEC /* Phone in Resources */,
+				AC3D276B2BF12C0E3B1AE5EA /* styles.json in Resources */,
+				8FADE2084AE482F8A4B9F50D /* LICENSE in Resources */,
+				88AFAA797FC0D82C424A4916 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		0BC98BE5383AAC95B1963F53 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				EF8D89A31D85951ECF853C4E /* LyricCanvas.swift in Sources */,
+				05D241F4C679233F3EE85182 /* Core.swift in Sources */,
+				4627885E889AD5DA7CAA3557 /* PhonePage.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		31922BAD8287151DB269F9FC /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Lyric Canvas";
+				INFOPLIST_KEY_NSAppleMusicUsageDescription = "读取当前歌曲、封面和播放进度，在本机显示同步歌词。";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 2.0;
+				PRODUCT_BUNDLE_IDENTIFIER = app.lyriccanvas.phone;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		4F949E1538D54417217814BC /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		DC3E3CA7A4867C95101CD59A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Lyric Canvas";
+				INFOPLIST_KEY_NSAppleMusicUsageDescription = "读取当前歌曲、封面和播放进度，在本机显示同步歌词。";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 2.0;
+				PRODUCT_BUNDLE_IDENTIFIER = app.lyriccanvas.phone;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		DF8389B0138B5770C01865E9 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		40EDB01E600469C1431C7D53 /* Build configuration list for PBXNativeTarget "LyricCanvas" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DC3E3CA7A4867C95101CD59A /* Release */,
+				31922BAD8287151DB269F9FC /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		632C35BF7C8E9E12C49E5C68 /* Build configuration list for PBXProject "LyricCanvas" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DF8389B0138B5770C01865E9 /* Debug */,
+				4F949E1538D54417217814BC /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = B4FF65565C28DC93D83901E4 /* Project object */;
+}

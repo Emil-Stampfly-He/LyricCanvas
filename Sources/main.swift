@@ -7,6 +7,8 @@ final class DragHost<Content:View>: NSHostingView<Content> {
 @MainActor
 final class App:NSObject, NSApplicationDelegate {
     let player = Player()
+    lazy var phoneLink=PhoneLink(player)
+    @objc func showPhone(){phoneLink.show()}
     var window: NSWindow!
     var gallery: NSWindow?
     var mini: NSPanel?
@@ -160,6 +162,7 @@ final class App:NSObject, NSApplicationDelegate {
             syncedItems.append(move)
             menu.addItem(withTitle:"歌词条移到顶部",action:#selector(resetBar),keyEquivalent:"").target=self
             menu.addItem(.separator())
+            menu.addItem(withTitle:"手机歌词屏…",action:#selector(showPhone),keyEquivalent:"").target=self
             menu.addItem(withTitle:"自动识别播放器",action:#selector(autoSource),keyEquivalent:"").target=self
             menu.addItem(withTitle:"连接 Apple Music",action:#selector(useMusic),keyEquivalent:"7").target=self
             menu.addItem(withTitle:"连接 Spotify",action:#selector(live),keyEquivalent:"l").target = self
