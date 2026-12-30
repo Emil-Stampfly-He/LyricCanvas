@@ -1,102 +1,68 @@
 # Lyric Canvas
 
-[简体中文](README.zh-CN.md) · macOS 14+ · Windows x64 preview · Chinese interface
+让歌词跟着音乐逐行显示，字体和颜色随专辑变化。可以在主窗口看整首歌词，也可以把半透明歌词条放在桌面上。
 
-Lyric Canvas follows Spotify or Apple Music on your Mac and displays the current line in lettering inspired by the album. Keep the full lyrics open, float a translucent line above your windows, or pin it to the desktop.
+## 下载与安装
 
-![Lyric Canvas showing the built-in silent demo](docs/images/demo.png)
-
-## 2.0 preview
-
-[macOS DMG](https://github.com/Emil-Stampfly-He/LyricCanvas/releases/download/v2.0.0-beta.1/LyricCanvas-2.0.0-universal.dmg) · [Windows x64 ZIP](https://github.com/Emil-Stampfly-He/LyricCanvas/releases/download/v2.0.0-beta.1/LyricCanvas-2.0-preview-windows-x64.zip) · [Release notes and checksums](https://github.com/Emil-Stampfly-He/LyricCanvas/releases/tag/v2.0.0-beta.1)
-
-The 1.9 download below is the original Mac release. Use the 2.0 preview or build the current source for the new players and Windows support.
-
-| Source | macOS | Windows x64 |
+| 你的电脑 | 下载安装包 | 怎么安装 |
 | --- | --- | --- |
-| Spotify and Apple Music | Desktop app automation | Windows media sessions |
-| YouTube Music and NetEase Cloud Music web | Chrome extension | Chrome extension |
-| NetEase desktop | Experimental Accessibility reader, try the mini player | Requires a media session with a usable timeline |
+| Mac，使用 Spotify 或 Apple Music | [下载 1.9 稳定版](https://github.com/Emil-Stampfly-He/LyricCanvas/releases/download/v1.9/LyricCanvas-1.9-universal.dmg) | 打开 DMG，把 Lyric Canvas 拖进「应用程序」，再从那里启动 |
+| Mac，还想用 YouTube Music、网易云音乐或自动切换 | [下载 2.0 预览版](https://github.com/Emil-Stampfly-He/LyricCanvas/releases/download/v2.0.0-beta.1/LyricCanvas-2.0.0-universal.dmg) | 安装方式同上 |
+| Windows 10 / 11 x64 | [下载 2.0 便携预览版](https://github.com/Emil-Stampfly-He/LyricCanvas/releases/download/v2.0.0-beta.1/LyricCanvas-2.0-preview-windows-x64.zip) | 完整解压 ZIP，双击最外层的 `Start.cmd`，使用时保留控制台窗口 |
 
-Select **自动识别** to switch when another player starts and the current one pauses. If two sources play simultaneously the current source stays selected. Manual selection is also available. For the Mac NetEase client, select **网易云音乐 · 客户端** and grant Accessibility access in System Settings → Privacy & Security. If metadata, timing or seeking is unavailable, try the web player. Client integration varies by release.
+Mac 版支持 macOS 14 及以上的 Apple 芯片和 Intel 机型，尚未经过 Apple 公证。若提示无法验证开发者，请先确认下载来源可信，再按 [Apple 官方指南](https://support.apple.com/zh-cn/102445) 操作。Windows 版尚未签名，也未在 Windows 真机上验证。
 
-### Connect Chrome
+## 第一次使用
 
-1. Install the app in its final location. Select **配置 Chrome 扩展** in the Mac source menu or **连接 Chrome** on Windows. This registers the native messaging host for the current user and opens the Browser folder.
-2. Visit `chrome://extensions`, enable Developer mode and use Load unpacked to select that folder.
-3. Reload the music tab and start playback. Repeat setup after moving the app and reload the extension after updates.
+1. **播放一首歌。** 在同一台电脑上打开音乐播放器。想先看看效果，可以在 Lyric Canvas 里选「无声演示」。
+2. **选择播放来源。** Mac 点主窗口右上角的「连接播放器」或当前播放器名称，Windows 点顶部下拉框。选中正在使用的播放器。2.0 也可以选「自动识别」，暂停当前播放器并在另一个播放器开始播放时，歌词会跟着切换。
+3. **显示歌词。** Mac 在播放来源菜单打开「自动联网找词」，Windows 在窗口顶部勾选「联网找词」。也可以点「导入 LRC」，选择带时间戳的歌词文件。本地歌词优先。
+4. **打开悬浮歌词。** Mac 按 **⌘2**，Windows 勾选窗口底部的「悬浮歌词」。想让它少挡住屏幕，试试整体大小 **55%**、不透明度 **40%**。
 
-The extension matches only `music.youtube.com` and `music.163.com`. Track metadata, playback state and artwork URLs travel via native messaging. Temporary snapshots use LyricCanvasBrowser under the system temp directory. Artwork can load from the service’s image hosts. Page changes, ads and background throttling may affect timing and controls. No music account credentials are required. Remove the extension to disconnect.
+![Lyric Canvas 主窗口与同步歌词](docs/images/demo.png)
 
-### Windows quick start
+### 连接 YouTube Music 或网易云音乐网页版
 
-Extract the entire portable ZIP and run the top-level `Start.cmd`. Target systems are Windows 10 22H2 or Windows 11 x64. From source, use Python 3.12 x64 with Tk and Python Launcher, then run [Windows/Start.cmd](Windows/Start.cmd). The first source launch installs dependencies online into a per-user environment. See [Windows instructions](Windows/INSTALL.txt).
+需要 2.0 预览版和 Chrome。首次使用时按以下步骤设置。
 
-The Windows preview includes a draggable click-through overlay, scale and opacity controls, local LRC, optional LRCLIB and 41 album presets with font substitutions. The Mac AI tools, external assistant and desktop layer are not included. Live Windows and real music site validation are pending.
+1. Mac 在播放来源菜单点「配置 Chrome 扩展」，Windows 点顶部的「连接 Chrome」。保留弹出的 `Browser` 文件夹。
+2. 在 Chrome 地址栏输入 `chrome://extensions`，开启「开发者模式」，点「加载已解压的扩展程序」，选中刚才的 `Browser` 文件夹。
+3. 刷新 [YouTube Music](https://music.youtube.com/) 或 [网易云音乐](https://music.163.com/) 的播放页面，开始播放，再回到 Lyric Canvas 选择对应的网页来源。
 
-Run `python3 Windows/package.py` with Python 3.12+ to download verified runtime dependencies and build the portable ZIP. Tests use `node Tests/browser.cjs`, `python3 Tests/cross_platform.py` and, in a graphical session, `python3 Tests/desktop_preview.py`. On Mac, run `./build.command` first. The Mac window test `./test-windows.command` exports `work/styles.json` to compare with `Windows/styles.json`.
+扩展只在这两个音乐网站上运行。移动应用目录后需要重新配置。网页改版或后台标签页限速可能影响同步。
 
-## Download the stable Mac release
+## 常用功能在哪里调
 
-[Download Lyric Canvas 1.9 for Mac](https://github.com/Emil-Stampfly-He/LyricCanvas/releases/download/v1.9/LyricCanvas-1.9-universal.dmg) · [SHA-256 checksum](https://github.com/Emil-Stampfly-He/LyricCanvas/releases/download/v1.9/LyricCanvas-1.9-universal.dmg.sha256)
+### Mac
 
-The universal DMG includes Apple silicon and Intel builds for macOS 14 or later. Open it, drag **Lyric Canvas** into Applications, eject the disk image and launch the app from Applications. No Xcode installation is needed.
+快捷键在 Lyric Canvas 位于前台时生效。关闭主窗口后，点菜单栏的波形图标可以重新打开。
 
-The app is ad hoc signed and has not been notarized by Apple. If macOS cannot verify the developer, check the download source first. Only if you trust the app, follow [Apple’s guide](https://support.apple.com/en-us/102445) to use **Open Anyway** in System Settings → Privacy & Security.
-
-## Build from source (optional)
-
-Use a Mac with the macOS 26 SDK and Swift compiler from Xcode 26 or matching Command Line Tools. The build script compiles the app and signs it locally. No API key is required for the demo.
-
-```sh
-git clone https://github.com/Emil-Stampfly-He/LyricCanvas.git
-cd LyricCanvas
-./build.command
-open "Lyric Canvas.app"
-```
-
-Run `./package.command` to generate the universal DMG and checksum in `work/releases/`.
-
-## First steps
-
-1. Press **⌘D** to explore three silent demos with the previous and next buttons.
-2. Play a song in the Spotify desktop app or Music on the same Mac. In Lyric Canvas, press **⌘L** for Spotify or **⌘7** for Music. Allow Automation access when prompted. You can revisit it in System Settings → Privacy & Security → Automation.
-3. Choose **导入 LRC** to import a timestamped lyrics file, or **开启联网找词** to enable LRCLIB. Imported lyrics take priority. The players supply playback information. Their built-in lyrics are separate, so a song can have lyrics in the player and still lack a synced match here.
-4. Click a line to seek. If the words appear late, choose **提前** in the timing menu. Use **延后** if they appear early. Adjustments are saved per song in 0.25-second steps up to ±30 seconds.
-
-## Match the album
-
-Open **⌘5** to compare presets. For an unfamiliar album, the app can examine cover lettering and promotional artwork. Vision runs text recognition locally. On supported Macs with Apple Intelligence available, the on-device model can help select a style. Custom logos may only have an approximate match.
-
-![Album lettering samples](docs/images/lettering.png)
-
-Use **⌘,** to adjust the style or import your own TTF, OTF or TTC font. Changes are remembered per album. Choose **恢复自动** to return to automatic matching.
-
-## Desktop controls
-
-Shortcuts work while Lyric Canvas is active. Closing the window leaves the menu bar controls available.
-
-| Keys | Action |
+| 想做什么 | 在哪里调 |
 | --- | --- |
-| ⌘1 | Show the main window |
-| ⌘2 / ⌘3 | Toggle the click-through overlay or desktop lyrics |
-| ⌘4 | Unlock the overlay for dragging or lock it again |
-| ⌘6 | Scale the entire overlay, including artwork and labels (30–100%), and adjust opacity (15–100%) |
-| Space / ⌘Q | Play or pause / Quit |
+| 整条缩小或变透明 | 按 **⌘6**，封面、歌名和歌词会一起缩放。不透明度越低，越能看到后面的窗口 |
+| 移动歌词条 | 按 **⌘4** 解锁，拖到合适位置，再按一次锁定。锁定后可以点击下方窗口 |
+| 切换显示位置 | **⌘2** 置顶显示，**⌘3** 显示在普通窗口下方。找不到歌词条时，在菜单栏选「歌词条移到顶部」 |
+| 查看专辑字样 | 按 **⌘5** 浏览预设 |
+| 换字体或导入参考图 | 点右上角调节图标或按 **⌘,** →「字形与来源」，选择字体、导入字体或宣发图。点「恢复自动」可重置当前专辑 |
+| 只调字号、颜色或背景 | 「专辑样式」→「字号与配色」，可分别调整主窗口和歌词条字号。若歌词条没有跟随设置，先在「字形与来源」把「歌词条」选为「专辑字体」 |
+| 自动配字 | 「专辑样式」→「AI 配字」，需要支持并启用 Apple Intelligence 的 Mac。使用外部工具可选「AI 助手」 |
+| 调整歌词时间 | 点播放器的计时器图标。歌词出现太晚选「提前」，太早选「延后」，每次调整 0.25 秒，按歌曲保存 |
 
-## Network and local data
+![不同专辑的字体和配色示例](docs/images/lettering.png)
 
-- **Artwork** · Spotify artwork can load from its CDN. Promotional image search is enabled by default. It can send artist and album names to Wikimedia Commons and English Wikipedia, and album titles to Universal Music Canada, Warner Music Canada and Turntable Lab. Turn it off under **字形与来源**.
-- **Lyrics** · Online lookup is off by default. When enabled, LRCLIB can receive the track title, artist, album and duration.
-- **External assistants** · The optional **AI 助手** workflow prepares a prompt and optional cover for an assistant you choose. A file-based assistant reads `request.txt` and optional `cover.jpg`, then writes `answer.json` in the same task folder. You can also paste a response manually. Review the proposed style before applying it. External assistants may process data in the cloud.
-- **Storage** · A development build keeps local data in `Library/` in the project. A standalone copy in Applications uses `~/Library/Application Support/LyricCanvas/`. Local lyrics, settings and caches are excluded from Git.
+### Windows
 
-## Development
+- **窗口顶部**可切换播放器、连接 Chrome、导入 LRC 或开启联网找词。
+- **窗口底部**可调整「整体大小」和「不透明度」。取消「锁定穿透」后拖动歌词条，移好后重新勾选。
+- **点击歌词**可跳到对应时间，前提是播放器支持跳转。字体按专辑自动套用 41 组预设，部分字形与 Mac 不同。当前预览版没有 Mac 的 AI 配字、外部助手和桌面底层模式。
 
-After building, run `./test.command` for core checks and `./test-windows.command` in a graphical session for window tests. Optional model checks are in `./test-ai.command` and `./test-windows.command --test-ai`.
+## 没有显示歌词？
 
-Thanks to [lyrics-bar](https://github.com/gabrielxie55/lyrics-bar) for inspiration and [LRCLIB](https://lrclib.net/) for synced lyrics lookup. Third-party font licenses are included in [Resources/Fonts](Resources/Fonts).
+- **能看到歌名，却没有歌词**　联网找词默认关闭。开启后会向 LRCLIB 发送歌名、艺人、专辑和时长。播放器自带的歌词可能在这里找不到，可改用「导入 LRC」。
+- **Mac 连不上 Spotify 或 Apple Music**　在「系统设置 → 隐私与安全性 → 自动化」中检查 Lyric Canvas 的播放器权限。
+- **Mac 读不到网易云音乐客户端**　在「系统设置 → 隐私与安全性 → 辅助功能」中允许 Lyric Canvas，再打开网易云迷你播放器重试。客户端读取仍在试验中，也可改用网页版。
+- **Windows 一直显示等待播放**　桌面播放器需要向系统提供曲目、时长和进度。网易云客户端没有提供完整进度时，可以切换到网页版。
 
-## License
+Mac 默认会联网搜索专辑宣发图，可能发送艺人名和专辑名。可在「专辑样式 → 字形与来源」关闭「自动查找专辑宣发图」。
 
-Original project code is available under the [MIT License](LICENSE). Bundled third-party fonts retain their [individual licenses](Resources/Fonts).
+[查看所有版本与校验文件](https://github.com/Emil-Stampfly-He/LyricCanvas/releases) · [MIT 许可证](LICENSE) · [第三方字体许可](Resources/Fonts)
