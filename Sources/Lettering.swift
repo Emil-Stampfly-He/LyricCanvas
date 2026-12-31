@@ -145,6 +145,13 @@ struct OutlinedLine: View, Equatable {
                 let sx=treatment.width
                 let pad = 9 + treatment.glow*8
                 let scale = min(size.width/((box.width+pad*2)*sx),size.height/max(treatment.swash ? 106 : 140,box.height+2*pad))
+                // Core Text can change the text matrix, which isn't restored by restoreGState().
+                let originalTextMatrix = c.textMatrix
+                c.saveGState()
+                defer {
+                    c.restoreGState()
+                    c.textMatrix = originalTextMatrix
+                }
                 c.translateBy(x:center ? (size.width-box.width*sx*scale)/2 : pad*sx*scale,y:size.height/2)
                 c.scaleBy(x:scale*sx,y:-scale)
                 c.textMatrix = .identity

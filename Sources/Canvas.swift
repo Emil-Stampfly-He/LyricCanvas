@@ -194,6 +194,8 @@ struct CanvasView: View {
                         .lineLimit(2).minimumScaleFactor(0.42)
                         .multilineTextAlignment(.leading)
                         .frame(width:w,height:step*0.98,alignment:.leading)
+                        // Composite the upright glyphs before animating the row's scale and offset.
+                        .drawingGroup()
                         .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)

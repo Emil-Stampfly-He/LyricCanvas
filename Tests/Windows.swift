@@ -100,6 +100,42 @@ MainActor.assumeIsolated {
         player.lines=[Line(time:0,text:example)]
         capture(mini,file)
     }
+    // An F has much more ink at its top than at its foot. Check the full window
+    // with the overlay running, including preroll, advancing and backward seeking.
+    do {
+        let t=Track(id:"fixture",title:"Problem",artist:"Ariana Grande",album:"My Everything (Deluxe)",owner:"Ariana Grande",duration:180)
+        player.track=t
+        player.match=Concepts.find(t)!
+        precondition(player.face=="Didot")
+        player.lines=(1...6).map{Line(time:Double($0)*2,text:"FFFF")}
+        let panel=NSPanel(contentRect:NSRect(x:0,y:0,width:980,height:660),styleMask:[.borderless],backing:.buffered,defer:false)
+        panel.contentView=NSHostingView(rootView:CanvasView(m:player,app:app).frame(width:980,height:660))
+        panel.orderFront(nil)
+        for (name,time) in [("Before",1.0),("Current",6.2),("Back",1.0)] {
+            player.seek(time)
+            capture(panel,"Didot"+name)
+            let b=NSBitmapImageRep(data:try! Data(contentsOf:URL(fileURLWithPath:"work/Didot"+name+".png")))!
+            let scale=CGFloat(b.pixelsWide)/980
+            let rows=(Int(110*scale)..<Int(515*scale)).map { y in
+                (Int(465*scale)..<Int(670*scale)).reduce(0) { n,x in
+                    n + (b.colorAt(x:x,y:y)!.redComponent>0.30 ? 1 : 0)
+                }
+            }
+            var bands=[[Int]]()
+            for (y,n) in rows.enumerated() where n>0 {
+                if y==0 || rows[y-1]==0 {bands.append([])}
+                bands[bands.count-1].append(n)
+            }
+            let glyphs=bands.filter{$0.count>Int(14*scale) && $0.max()!>Int(32*scale)}
+            print("Didot",name,glyphs.count,"visible rows")
+            precondition(glyphs.count >= (time < 2 ? 2 : 3))
+            for band in glyphs {
+                let third=band.count/3
+                precondition(band.prefix(third).reduce(0,+) > band.suffix(third).reduce(0,+),"Vertically inverted lyric")
+            }
+        }
+        panel.orderOut(nil)
+    }
     var copy=Track.previews[0]
     copy.id="fixture";copy.album="you seem pretty sad for a girl so in love";copy.artist="Olivia Rodrigo"
     precondition(RibbonStyle.resolve(copy,Appearance()) == .loops)
